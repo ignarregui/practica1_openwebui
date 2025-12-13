@@ -5,7 +5,7 @@ trigger:
 
 variables:
   # Nombre de tu ACR
-  acrName: 'acropenwebui'
+  acrName: 'ACREJEMPLOSCEI'
   imageName: 'openwebui'
   imageTag: 'latest'
   resourceGroup: 'rg-openwebui'
