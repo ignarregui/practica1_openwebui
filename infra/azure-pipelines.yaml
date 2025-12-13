@@ -25,7 +25,7 @@ stages:
         command: buildAndPush
         repository: $(imageName)
         dockerfile: Dockerfile
-        containerRegistry: $(dockerRegistryServiceConnection) # conexión al ACR
+        containerRegistry: dockerRegistryServiceConnection # conexión al ACR
         tags: |
           $(imageTag)
 
@@ -40,7 +40,7 @@ stages:
     - task: AzureCLI@2
       displayName: Deploy Bicep infra
       inputs:
-        azureSubscription: '$(AZURE_SUBSCRIPTION)'
+        azureSubscription: 'AZURE_SUBSCRIPTION'
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
@@ -58,7 +58,7 @@ stages:
     - task: AzureCLI@2
       displayName: Deploy Container App
       inputs:
-        azureSubscription: '$(AZURE_SUBSCRIPTION)'
+        azureSubscription: 'AZURE_SUBSCRIPTION'
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
