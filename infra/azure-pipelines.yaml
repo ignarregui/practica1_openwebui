@@ -6,36 +6,18 @@ trigger:
 variables:
   # Nombre de tu ACR
   acrName: 'ACREJEMPLOSCEI'
-  imageName: 'openwebui'
+  imageName: 'openwebui-2'
   imageTag: 'latest'
   resourceGroup: 'rg-openwebui'
   location: 'westeurope'
 
 stages:
-- stage: Build
-  displayName: Build and Push Docker Image
-  jobs:
-  - job: BuildImage
-    pool:
-      vmImage: 'ubuntu-latest'
-    steps:
-    - task: Docker@2
-      displayName: Build and Push to ACR
-      inputs:
-        command: buildAndPush
-        repository: $(imageName)
-        dockerfile: Dockerfile
-        containerRegistry: dockerRegistryServiceConnection # conexión al ACR
-        tags: |
-          $(imageTag)
-
 - stage: Infra
   displayName: Deploy Infrastructure
-  dependsOn: Build
   jobs:
   - job: DeployInfra
     pool:
-      vmImage: 'ubuntu-latest'
+      name: 'Default'  # Cambia a tu pool self-hosted si no es 'Default'
     steps:
     - task: AzureCLI@2
       displayName: Deploy Bicep infra
@@ -53,7 +35,7 @@ stages:
   jobs:
   - job: DeployApp
     pool:
-      vmImage: 'ubuntu-latest'
+      name: 'Default'  # Cambia a tu pool self-hosted si no es 'Default'
     steps:
     - task: AzureCLI@2
       displayName: Deploy Container App
