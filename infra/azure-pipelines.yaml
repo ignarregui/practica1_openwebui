@@ -12,6 +12,20 @@ variables:
   location: 'westeurope'
 
 stages:
+- stage: Test
+  displayName: Run Dummy Tests
+  jobs:
+  - job: DummyTests
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+    - script: |
+        echo "Running dummy tests..."
+        echo "Test 1: Checking environment..."
+        echo "Test 2: Validating configuration..."
+        echo "All dummy tests passed!"
+      displayName: 'Execute Dummy Tests'
+
 - stage: Infra
   displayName: Deploy Infrastructure
   jobs:
