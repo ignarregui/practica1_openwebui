@@ -17,7 +17,7 @@ stages:
   jobs:
   - job: DeployInfra
     pool:
-      name: 'Default'  # Cambia a tu pool self-hosted si no es 'Default'
+      vmImage: 'ubuntu-latest'
     steps:
     - task: AzureCLI@2
       displayName: Deploy Bicep infra
@@ -35,7 +35,7 @@ stages:
   jobs:
   - job: DeployApp
     pool:
-      name: 'Default'  # Cambia a tu pool self-hosted si no es 'Default'
+      vmImage: 'ubuntu-latest'
     steps:
     - task: AzureCLI@2
       displayName: Deploy Container App
